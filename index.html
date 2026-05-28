@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>RR Skin Bar — Denver's Quietly Loved Skin Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blush:#f4e6df;
+    --blush-deep:#e7ccc1;
+    --cream:#faf5f0;
+    --ivory:#fffaf6;
+    --sage:#b8c5b1;
+    --sage-deep:#7c8a73;
+    --ink:#2a2624;
+    --ink-soft:#4a423e;
+    --gold:#a58963;
+    --line:rgba(42,38,36,.12);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Inter',sans-serif;
+    color:var(--ink);
+    background:var(--ivory);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  .serif{font-family:'Cormorant Garamond',serif;font-weight:500;letter-spacing:-.01em}
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%;height:auto}
+
+  /* HEADER */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(255,250,246,.92);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    max-width:1280px;margin:0 auto;
+    padding:18px 32px;
+    display:flex;align-items:center;justify-content:space-between;gap:24px;
+  }
+  .logo{
+    font-family:'Cormorant Garamond',serif;
+    font-size:26px;font-weight:600;letter-spacing:.02em;
+  }
+  .logo span{color:var(--gold)}
+  .nav-links{display:flex;gap:32px;font-size:14px;color:var(--ink-soft)}
+  .nav-links a:hover{color:var(--gold)}
+  .nav-cta{display:flex;align-items:center;gap:18px}
+  .phone{font-size:14px;color:var(--ink-soft);letter-spacing:.02em}
+  .phone strong{color:var(--ink);font-weight:500}
+  .btn{
+    display:inline-block;
+    padding:12px 22px;
+    background:var(--ink);
+    color:var(--ivory);
+    font-size:13px;letter-spacing:.08em;text-transform:uppercase;
+    border-radius:999px;
+    transition:background .25s ease,transform .25s ease;
+    border:1px solid var(--ink);
+    cursor:pointer;font-family:inherit;
+  }
+  .btn:hover{background:var(--gold);border-color:var(--gold)}
+  .btn-ghost{
+    background:transparent;color:var(--ink);
+  }
+  .btn-ghost:hover{background:var(--ink);color:var(--ivory)}
+
+  /* HERO */
+  .hero{
+    position:relative;
+    min-height:88vh;
+    display:flex;align-items:flex-end;
+    overflow:hidden;
+    background:var(--blush);
+  }
+  .hero-img{
+    position:absolute;inset:0;
+    background:url('assets/hero.jpg') center/cover no-repeat;
+  }
+  .hero-img::after{
+    content:'';position:absolute;inset:0;
+    background:linear-gradient(180deg,rgba(42,38,36,.05) 0%,rgba(42,38,36,.55) 100%);
+  }
+  .hero-content{
+    position:relative;z-index:2;
+    max-width:1280px;margin:0 auto;width:100%;
+    padding:64px 32px 80px;
+    color:var(--ivory);
+  }
+  .hero-badge{
+    display:inline-flex;align-items:center;gap:8px;
+    background:rgba(255,250,246,.92);
+    color:var(--ink);
+    padding:8px 16px;border-radius:999px;
+    font-size:12px;letter-spacing:.1em;text-transform:uppercase;
+    margin-bottom:24px;
+  }
+  .hero-badge .stars{color:var(--gold);letter-spacing:0;font-size:13px}
+  h1{
+    font-family:'Cormorant Garamond',serif;
+    font-weight:500;
+    font-size:clamp(40px,6.5vw,84px);
+    line-height:1.02;
+    letter-spacing:-.02em;
+    max-width:780px;
+    margin-bottom:24px;
+  }
+  h1 em{font-style:italic;color:var(--blush)}
+  .hero-sub{
+    font-size:clamp(16px,1.4vw,19px);
+    max-width:520px;
+    margin-bottom:36px;
+    color:rgba(255,250,246,.85);
+    line-height:1.55;
+    font-weight:300;
+  }
+  .hero-ctas{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+  .btn-light{background:var(--ivory);color:var(--ink);border-color:var(--ivory)}
+  .btn-light:hover{background:var(--gold);color:var(--ivory);border-color:var(--gold)}
+  .hero-meta{
+    color:rgba(255,250,246,.7);font-size:13px;letter-spacing:.04em;
+  }
+
+  /* SECTION BASE */
+  section{padding:96px 32px}
+  .container{max-width:1280px;margin:0 auto}
+  .eyebrow{
+    display:block;
+    font-size:12px;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--gold);font-weight:500;
+    margin-bottom:16px;
+  }
+  h2{
+    font-family:'Cormorant Garamond',serif;
+    font-weight:500;
+    font-size:clamp(32px,4vw,56px);
+    line-height:1.05;
+    letter-spacing:-.015em;
+    color:var(--ink);
+  }
+  h2 em{font-style:italic;color:var(--gold)}
+  .section-head{max-width:680px;margin-bottom:56px}
+  .section-head p{
+    margin-top:18px;
+    color:var(--ink-soft);
+    font-size:17px;line-height:1.65;
+    font-weight:300;
+  }
+
+  /* DIFFERENTIATOR (intro band) */
+  .intro{
+    background:var(--cream);
+    text-align:center;
+    padding:120px 32px;
+  }
+  .intro .container{max-width:880px}
+  .intro h2{margin-bottom:24px}
+  .intro p{
+    font-family:'Cormorant Garamond',serif;
+    font-size:clamp(20px,2vw,26px);
+    color:var(--ink-soft);
+    line-height:1.55;
+    font-style:italic;
+    font-weight:400;
+  }
+  .intro-stats{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:32px;
+    margin-top:72px;
+    padding-top:56px;
+    border-top:1px solid var(--line);
+  }
+  .stat-num{
+    font-family:'Cormorant Garamond',serif;
+    font-size:48px;font-weight:500;
+    color:var(--gold);line-height:1;
+  }
+  .stat-label{
+    font-size:12px;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--ink-soft);margin-top:10px;
+  }
+
+  /* SERVICES */
+  .services{background:var(--ivory)}
+  .services-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:24px;
+  }
+  .service{
+    position:relative;
+    overflow:hidden;
+    border-radius:6px;
+    aspect-ratio:4/3;
+    cursor:pointer;
+  }
+  .service img{
+    position:absolute;inset:0;
+    width:100%;height:100%;object-fit:cover;
+    transition:transform .8s ease;
+  }
+  .service:hover img{transform:scale(1.04)}
+  .service::after{
+    content:'';position:absolute;inset:0;
+    background:linear-gradient(180deg,rgba(42,38,36,0) 40%,rgba(42,38,36,.78) 100%);
+  }
+  .service-text{
+    position:absolute;left:28px;right:28px;bottom:28px;
+    color:var(--ivory);z-index:2;
+  }
+  .service-text h3{
+    font-family:'Cormorant Garamond',serif;
+    font-size:28px;font-weight:500;letter-spacing:-.005em;
+    margin-bottom:6px;
+  }
+  .service-text p{font-size:14px;color:rgba(255,250,246,.82);font-weight:300}
+  .service-price{
+    position:absolute;top:20px;right:20px;
+    background:rgba(255,250,246,.95);color:var(--ink);
+    padding:6px 12px;border-radius:999px;
+    font-size:12px;letter-spacing:.04em;z-index:2;
+    font-weight:500;
+  }
+
+  /* FOUNDER / ABOUT */
+  .founder{background:var(--blush)}
+  .founder .container{
+    display:grid;grid-template-columns:1fr 1.1fr;
+    gap:72px;align-items:center;
+  }
+  .founder-img{
+    border-radius:6px;overflow:hidden;
+    aspect-ratio:4/5;
+    background:var(--blush-deep);
+  }
+  .founder-img img{width:100%;height:100%;object-fit:cover}
+  .founder-body p{
+    color:var(--ink-soft);font-size:17px;line-height:1.7;
+    margin-bottom:20px;font-weight:300;
+  }
+  .founder-sig{
+    font-family:'Cormorant Garamond',serif;
+    font-size:24px;font-style:italic;
+    color:var(--ink);margin-top:8px;
+  }
+  .credentials{
+    display:flex;flex-wrap:wrap;gap:8px;margin-top:28px;
+  }
+  .cred{
+    background:rgba(255,250,246,.7);
+    border:1px solid var(--line);
+    padding:8px 14px;border-radius:999px;
+    font-size:12px;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--ink-soft);
+  }
+
+  /* GALLERY */
+  .gallery{background:var(--ivory)}
+  .gallery-grid{
+    display:grid;
+    grid-template-columns:1.4fr 1fr 1fr;
+    grid-template-rows:280px 280px;
+    gap:14px;
+  }
+  .gallery-grid > div{
+    overflow:hidden;border-radius:6px;
+    background-size:cover;background-position:center;
+    transition:transform .6s ease;
+  }
+  .gallery-grid > div:hover{transform:scale(1.01)}
+  .g1{grid-row:span 2;background-image:url('assets/interior.jpg')}
+  .g2{background-image:url('assets/gallery1.jpg')}
+  .g3{background-image:url('assets/service-facial.jpg')}
+  .g4{background-image:url('assets/gallery2.jpg')}
+  .g5{background-image:url('assets/service-microneedling.jpg')}
+
+  /* TESTIMONIALS */
+  .testimonials{background:var(--cream);position:relative}
+  .testimonials .section-head{margin:0 auto 64px;text-align:center}
+  .reviews-grid{
+    display:grid;grid-template-columns:repeat(3,1fr);
+    gap:24px;
+  }
+  .review{
+    background:var(--ivory);
+    border:1px solid var(--line);
+    border-radius:6px;
+    padding:36px 32px;
+    display:flex;flex-direction:column;
+    transition:transform .35s ease,box-shadow .35s ease;
+  }
+  .review:hover{transform:translateY(-3px);box-shadow:0 14px 36px -22px rgba(42,38,36,.3)}
+  .review-stars{color:var(--gold);font-size:14px;letter-spacing:2px;margin-bottom:18px}
+  .review-text{
+    font-family:'Cormorant Garamond',serif;
+    font-size:21px;font-weight:400;line-height:1.5;
+    color:var(--ink);
+    margin-bottom:24px;flex:1;
+  }
+  .review-author{
+    font-size:13px;color:var(--ink-soft);letter-spacing:.04em;
+  }
+  .review-author strong{color:var(--ink);font-weight:500;display:block;margin-bottom:2px}
+  .reviews-meta{
+    text-align:center;margin-top:48px;
+    color:var(--ink-soft);font-size:14px;
+  }
+  .reviews-meta strong{color:var(--ink);font-weight:500}
+
+  /* CTA / FOOTER */
+  .closing{
+    background:var(--ink);color:var(--ivory);
+    text-align:center;padding:120px 32px;
+  }
+  .closing h2{color:var(--ivory);margin-bottom:28px}
+  .closing h2 em{color:var(--blush)}
+  .closing p{
+    color:rgba(255,250,246,.7);max-width:520px;margin:0 auto 40px;
+    font-size:17px;font-weight:300;
+  }
+
+  footer{
+    background:#1c1917;color:rgba(255,250,246,.65);
+    padding:64px 32px 32px;font-size:14px;
+  }
+  .foot{
+    max-width:1280px;margin:0 auto;
+    display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:48px;
+  }
+  .foot h4{
+    font-family:'Cormorant Garamond',serif;
+    color:var(--ivory);font-size:18px;font-weight:500;
+    margin-bottom:18px;letter-spacing:.01em;
+  }
+  .foot a{display:block;padding:4px 0;color:rgba(255,250,246,.65);transition:color .25s}
+  .foot a:hover{color:var(--gold)}
+  .foot .brand-line{
+    font-family:'Cormorant Garamond',serif;
+    color:var(--ivory);font-size:22px;font-weight:500;margin-bottom:14px;
+  }
+  .copyright{
+    max-width:1280px;margin:48px auto 0;padding-top:24px;
+    border-top:1px solid rgba(255,250,246,.1);
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
+    font-size:12px;color:rgba(255,250,246,.4);letter-spacing:.04em;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width:900px){
+    .nav{padding:14px 20px;gap:12px}
+    .nav-links{display:none}
+    .phone{display:none}
+    .hero{min-height:78vh}
+    .hero-content{padding:48px 20px 56px}
+    section{padding:64px 20px}
+    .intro{padding:80px 20px}
+    .closing{padding:80px 20px}
+    footer{padding:48px 20px 24px}
+    .intro-stats{grid-template-columns:1fr;gap:32px;margin-top:48px;padding-top:40px}
+    .services-grid{grid-template-columns:1fr;gap:14px}
+    .service{aspect-ratio:5/4}
+    .founder .container{grid-template-columns:1fr;gap:36px}
+    .gallery-grid{
+      grid-template-columns:1fr 1fr;
+      grid-template-rows:200px 200px 200px;
+    }
+    .g1{grid-row:span 1;grid-column:span 2}
+    .reviews-grid{grid-template-columns:1fr;gap:16px}
+    .review{padding:28px 24px}
+    .review-text{font-size:19px}
+    .foot{grid-template-columns:1fr 1fr;gap:32px}
+    .copyright{flex-direction:column;text-align:left}
+    .hero-ctas{gap:10px}
+    .btn{padding:11px 18px;font-size:12px}
+  }
+  @media (max-width:520px){
+    .foot{grid-template-columns:1fr}
+    .hero-badge{font-size:11px;padding:7px 13px}
+    .intro p{font-size:18px}
+  }
+
+  /* Mobile phone CTA bar */
+  .mobile-call{
+    display:none;
+    position:fixed;bottom:0;left:0;right:0;
+    background:var(--ink);color:var(--ivory);
+    padding:14px 20px;text-align:center;
+    z-index:60;font-size:14px;letter-spacing:.04em;
+    box-shadow:0 -8px 20px -8px rgba(0,0,0,.25);
+  }
+  .mobile-call a{color:var(--gold);font-weight:500}
+  @media (max-width:900px){
+    .mobile-call{display:block}
+    footer{padding-bottom:80px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a href="#" class="logo">RR <span>Skin Bar</span></a>
+    <nav class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#about">About</a>
+      <a href="#gallery">The Studio</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#contact">Visit</a>
+    </nav>
+    <div class="nav-cta">
+      <div class="phone">Denver · <strong><a href="tel:+17207801014">(720) 780-1014</a></strong></div>
+      <a href="#contact" class="btn">Book a Consultation</a>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-img" role="img" aria-label="Calm skin treatment in a Denver studio"></div>
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="stars">★★★★★</span>
+      <span>4.9 · 132 Google reviews</span>
+    </div>
+    <h1 class="serif">Denver's quietly loved<br><em>skin studio.</em></h1>
+    <p class="hero-sub">Custom facials, microneedling and chemical peels — performed by licensed estheticians in a private, unhurried setting. No upselling. Just better skin.</p>
+    <div class="hero-ctas">
+      <a href="#contact" class="btn btn-light">Book a Consultation</a>
+      <a href="#services" class="btn btn-ghost" style="border-color:rgba(255,250,246,.4);color:var(--ivory)">View Services</a>
+    </div>
+    <p class="hero-meta" style="margin-top:36px">Cherry Creek · open Tue–Sat</p>
+  </div>
+</section>
+
+<!-- INTRO BAND -->
+<section class="intro">
+  <div class="container">
+    <span class="eyebrow">Our Promise</span>
+    <h2 class="serif">Results-led skincare, <em>without the medspa theatrics.</em></h2>
+    <p>Every facial begins with a real skin consultation — not a menu. We build a plan around what your skin actually needs this season, and we tell you honestly when a treatment isn't right for you.</p>
+    <div class="intro-stats">
+      <div>
+        <div class="stat-num">12+</div>
+        <div class="stat-label">Years in Denver</div>
+      </div>
+      <div>
+        <div class="stat-num">4.9★</div>
+        <div class="stat-label">From 132 reviews</div>
+      </div>
+      <div>
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Licensed estheticians</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Treatments</span>
+      <h2 class="serif">The work, <em>simplified.</em></h2>
+      <p>A short, deliberate menu of treatments we genuinely believe in — refined over a decade of practice on Denver skin.</p>
+    </div>
+    <div class="services-grid">
+      <a href="#contact" class="service">
+        <img src="assets/service-facial.jpg" alt="Signature Facial" loading="lazy">
+        <span class="service-price">from $145</span>
+        <div class="service-text">
+          <h3>Signature Custom Facial</h3>
+          <p>Deep cleanse, custom mask, hand-finished massage — built around your skin that day.</p>
+        </div>
+      </a>
+      <a href="#contact" class="service">
+        <img src="assets/service-microneedling.jpg" alt="Microneedling" loading="lazy">
+        <span class="service-price">from $325</span>
+        <div class="service-text">
+          <h3>Microneedling</h3>
+          <p>Collagen induction for fine lines, scarring and texture. 3-treatment series recommended.</p>
+        </div>
+      </a>
+      <a href="#contact" class="service">
+        <img src="assets/service-peel.jpg" alt="Chemical Peels" loading="lazy">
+        <span class="service-price">from $135</span>
+        <div class="service-text">
+          <h3>Chemical Peels</h3>
+          <p>Resurfacing peels from light-touch to medical-grade — sun damage, pigment, breakouts.</p>
+        </div>
+      </a>
+      <a href="#contact" class="service">
+        <img src="assets/service-dermaplaning.jpg" alt="Dermaplaning" loading="lazy">
+        <span class="service-price">from $95</span>
+        <div class="service-text">
+          <h3>Dermaplaning + Glow</h3>
+          <p>Resurfaced, polished, plumped — the lunch-break treatment with a real before-and-after.</p>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOUNDER -->
+<section class="founder" id="about">
+  <div class="container">
+    <div class="founder-img">
+      <img src="assets/founder-laurel.jpg" alt="Laurel — founder, RR Skin Bar" loading="lazy">
+    </div>
+    <div class="founder-body">
+      <span class="eyebrow">Meet the Studio</span>
+      <h2 class="serif">A small studio, <em>done well.</em></h2>
+      <p>RR Skin Bar opened in Cherry Creek with a simple idea: skincare should feel like a quiet hour with someone who actually knows your face. No injectables on the menu, no chair-rentals, no rushed half-hour facials.</p>
+      <p>Our estheticians are licensed in Colorado and trained in advanced modalities including microneedling, chemical peels and dermaplaning. We see clients across Cherry Creek, Wash Park, LoDo and beyond.</p>
+      <div class="founder-sig">— The RR team</div>
+      <div class="credentials">
+        <span class="cred">Licensed Estheticians</span>
+        <span class="cred">Microneedling Certified</span>
+        <span class="cred">Cherry Creek · Denver</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery" id="gallery">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">The Studio</span>
+      <h2 class="serif">Small room. <em>Big quiet.</em></h2>
+      <p>Three treatment rooms in a converted Cherry Creek bungalow. We see one guest at a time per esthetician — so you're never rushed.</p>
+    </div>
+    <div class="gallery-grid">
+      <div class="g1" role="img" aria-label="Treatment room interior"></div>
+      <div class="g2" role="img" aria-label="Skincare ritual"></div>
+      <div class="g3" role="img" aria-label="Facial in progress"></div>
+      <div class="g4" role="img" aria-label="Product detail"></div>
+      <div class="g5" role="img" aria-label="Microneedling treatment"></div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="testimonials" id="reviews">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Reviews</span>
+      <h2 class="serif">132 reasons we're glad <em>you found us.</em></h2>
+    </div>
+    <div class="reviews-grid">
+      <div class="review">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"I have tried so many facials in Denver and this is the only place I keep going back to. They actually look at your skin and adjust as they go."</p>
+        <div class="review-author"><strong>Jessica M.</strong>Denver, CO · Google</div>
+      </div>
+      <div class="review">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Three rounds of microneedling and my acne scars are visibly softer. They're honest about what will and won't work, which I really appreciated."</p>
+        <div class="review-author"><strong>Anna R.</strong>Cherry Creek · Google</div>
+      </div>
+      <div class="review">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Calm, clean, professional. No pressure to buy product. I left with a treatment plan and the skin I had hoped for after a year of trying products at home."</p>
+        <div class="review-author"><strong>Priya S.</strong>Wash Park · Google</div>
+      </div>
+    </div>
+    <p class="reviews-meta">Rated <strong>4.9 out of 5</strong> across <strong>132 Google reviews</strong> · <a href="#" style="color:var(--gold)">Read them all →</a></p>
+  </div>
+</section>
+
+<!-- CLOSING CTA -->
+<section class="closing" id="contact">
+  <div class="container" style="max-width:720px">
+    <span class="eyebrow" style="color:var(--blush)">Book Your Visit</span>
+    <h2 class="serif">Come see us in <em>Cherry Creek.</em></h2>
+    <p>Tell us a little about your skin and we'll match you with the right esthetician and treatment. Same-week appointments usually available Tue–Sat.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:14px;justify-content:center">
+      <a href="tel:+17207801014" class="btn btn-light">Call (720) 780-1014</a>
+      <a href="mailto:hello@rrskinbar.com" class="btn" style="background:transparent;color:var(--ivory);border-color:rgba(255,250,246,.4)">Book by Email</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot">
+    <div>
+      <div class="brand-line">RR Skin Bar</div>
+      <p style="color:rgba(255,250,246,.5);max-width:280px;line-height:1.6">A small, quietly loved skin studio in Cherry Creek — facials, microneedling and chemical peels by licensed estheticians.</p>
+    </div>
+    <div>
+      <h4>Visit</h4>
+      <a href="#">Cherry Creek<br>Denver, CO 80206</a>
+      <a href="tel:+17207801014" style="margin-top:8px">(720) 780-1014</a>
+    </div>
+    <div>
+      <h4>Hours</h4>
+      <a href="#">Tue – Fri · 10–7</a>
+      <a href="#">Saturday · 9–5</a>
+      <a href="#">Sun & Mon · Closed</a>
+    </div>
+    <div>
+      <h4>Follow</h4>
+      <a href="#">Instagram</a>
+      <a href="#">Google Reviews</a>
+      <a href="#">Gift Cards</a>
+    </div>
+  </div>
+  <div class="copyright">
+    <span>© 2026 RR Skin Bar · Denver, Colorado</span>
+    <span>Made with care</span>
+  </div>
+</footer>
+
+<div class="mobile-call">
+  Same-week appointments · <a href="tel:+17207801014">Call (720) 780-1014</a>
+</div>
+
+</body>
+</html>
